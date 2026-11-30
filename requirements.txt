@@ -1,0 +1,1 @@
+wechat-onebot-client @ git+https://github.com/VoidInTheShell/solwind@eeded97b10b6c9cc954a360d191510635c5bfcee#subdirectory=clients/python
