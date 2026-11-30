@@ -8,7 +8,7 @@ import uuid
 from pathlib import Path
 from urllib.parse import urlparse
 
-from wechat_onebot_client import WechatOneBotClient
+from ._vendor.wechat_onebot_client import WechatOneBotClient
 
 from astrbot.api import logger
 from astrbot.api.event import AstrMessageEvent

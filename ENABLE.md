@@ -4,11 +4,12 @@ This is a standalone AstrBot plugin. The source is managed in SolWind and distri
 `<ASTRBOT_ROOT>/data/plugins/`. QQ adapters and their configuration stay as-is.
 
 1. Use Python **3.12 or newer** for the pinned AstrBot version. Copy this directory, including `main.py`,
-   `metadata.yaml` and `requirements.txt`, to
+   `metadata.yaml`, `requirements.txt` and the entire `_vendor/` directory, to
    `<ASTRBOT_ROOT>/data/plugins/astrbot_plugin_wechat_onebot/`.
 2. Install its dependency in AstrBot's Python environment:
    `python -m pip install -r data/plugins/astrbot_plugin_wechat_onebot/requirements.txt`.
-   It is pinned to SolWind commit `82d003e`; no client code is bundled.
+   Only bounded index packages (`websockets`, `httpx`) are installed. The client
+   code is bundled in `_vendor/`; no separate client install is needed.
 3. Restart AstrBot to load the plugin, then create a messaging platform of type
    **WeChat (OneBot)** (`wechat_onebot`). Give it a unique, permanent instance
    `id`, such as `wechat-main`, and set `enable` to `true`.

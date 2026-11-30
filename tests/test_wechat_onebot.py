@@ -5,7 +5,7 @@ import json
 from contextlib import asynccontextmanager
 
 import pytest
-from wechat_onebot_client import Capabilities, UnsupportedActionError
+from plugins.astrbot_plugin_wechat_onebot._vendor.wechat_onebot_client import Capabilities, UnsupportedActionError
 from websockets.asyncio.client import connect
 from websockets.asyncio.server import serve
 
@@ -485,3 +485,11 @@ async def test_local_voice_and_event_retry_key(tmp_path):
             second["params"]["message"][0]["data"]["file"]
             == "base64://c3ludGhldGljLWF1ZGlv"
         )
+
+
+def test_plugin_import_without_external_client():
+    """Load a fresh plugin with the public client import explicitly blocked."""
+    import subprocess
+    import sys
+
+    subprocess.run([sys.executable, "-c", 'import importlib\nimport importlib.abc\nimport sys\nclass BlockExternalClient(importlib.abc.MetaPathFinder):\n    def find_spec(self, fullname, path=None, target=None):\n        if fullname == "wechat_onebot_client" or fullname.startswith("wechat_onebot_client."):\n            raise ModuleNotFoundError("External client forbidden in standalone plugin test")\nsys.meta_path.insert(0, BlockExternalClient())\nplugin = importlib.import_module("plugins.astrbot_plugin_wechat_onebot.main")\nclient = importlib.import_module("plugins.astrbot_plugin_wechat_onebot._vendor.wechat_onebot_client")\nassert client.WechatOneBotClient.__module__.startswith("plugins.astrbot_plugin_wechat_onebot._vendor.")\nassert "wechat_onebot_client" not in sys.modules\n'], check=True)

@@ -5,3 +5,5 @@
 重新加载插件后，按 [ENABLE.md](ENABLE.md) 添加独立的 `wechat_onebot` 平台与端点。会话和权限用原生 wxid / room ID。能力发现不拦截普通调用，网关的 `1404` 使当前调用失败，后续调用可继续。
 
 测试位于 `tests/`，固定依赖、上游版本和 CI 复现命令见 [适配器说明](../../README.md)。
+
+客户端已内置于 `_vendor/`，无需单独安装；requirements 仅包含带上界的普通索引依赖 `websockets` 和 `httpx`。安装或复制时保留整个 `_vendor/` 目录。
