@@ -2,7 +2,7 @@
 
 从 [SolWind Releases](https://github.com/VoidInTheShell/solwind/releases) 下载 `solwind-adapter-astrbot-<ver>.zip`，在 AstrBot 插件页通过 URL 或上传安装。也可将此目录复制到部署的 `data/plugins/astrbot_plugin_wechat_onebot/`，在框架环境中执行 `python -m pip install -r data/plugins/astrbot_plugin_wechat_onebot/requirements.txt`。
 
-重新加载插件后，按 [ENABLE.md](ENABLE.md) 添加独立的 `wechat_onebot` 平台与端点。会话和权限用原生 wxid / room ID。能力发现不拦截普通调用，网关的 `1404` 使当前调用失败，后续调用可继续。
+安装或升级后重启 AstrBot，按 [ENABLE.md](ENABLE.md) 添加独立的 `wechat_onebot` 平台与端点。会话和权限用原生 wxid / room ID。能力发现不拦截普通调用，网关的 `1404` 使当前调用失败，后续调用可继续。
 
 测试位于 `tests/`，固定依赖、上游版本和 CI 复现命令见 [适配器说明](../../README.md)。
 
