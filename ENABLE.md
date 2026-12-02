@@ -31,9 +31,8 @@ This is a standalone AstrBot plugin. The source is managed in SolWind and distri
 
    In SolWind, create/enable a **wsClient** endpoint. Its URL is
    `ws://ASTRBOT_REACHABLE_HOST:6200/wechat/ws`, with the same token. AstrBot
-   listens; SolWind connects. Non-loopback targets require `wss://` with a TLS
-   listener/proxy; the `ws://` example is for loopback. Prefer forward mode on
-   a shared Docker network without TLS. Publish port 6200 when AstrBot runs in Docker.
+   listens; SolWind connects. Plain `ws://` works on loopback, LAN, and shared
+   Docker networks; use `wss://` with a TLS listener/proxy for public addresses. Publish port 6200 when AstrBot runs in Docker.
    Use a separate endpoint and token for each backend/instance.
 5. Alternatively, enable a SolWind **wsServer** endpoint, and set AstrBot's
    `mode` to `forward`, `url` to that endpoint's full `ws://` or `wss://` URL,
