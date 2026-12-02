@@ -1,3 +1,6 @@
+> 本插件源码维护在 [VoidInTheShell/solwind](https://github.com/VoidInTheShell/solwind) 的 `adapters/astrbot/astrbot_plugin_wechat_onebot/` 目录。
+> 独立仓库 [solwind-adapter-astrbot](https://github.com/VoidInTheShell/solwind-adapter-astrbot) 仅在每次正式版发布时自动镜像同步，问题反馈与修改请提交到主仓库。
+
 # AstrBot 微信插件
 
 从 [SolWind Releases](https://github.com/VoidInTheShell/solwind/releases) 下载 `solwind-adapter-astrbot-<ver>.zip`，在 AstrBot 插件页通过 URL 或上传安装。也可将此目录复制到部署的 `data/plugins/astrbot_plugin_wechat_onebot/`，在框架环境中执行 `python -m pip install -r data/plugins/astrbot_plugin_wechat_onebot/requirements.txt`。
