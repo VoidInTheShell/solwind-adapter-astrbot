@@ -1,6 +1,7 @@
 name: astrbot_plugin_wechat_onebot
 display_name: WeChat (OneBot)
 desc: Independent SolWind WeChat platform adapter with native identities.
-version: 0.1.0
+version: 0.1.1
 author: VoidInTheShell
+repo: https://github.com/VoidInTheShell/solwind-adapter-astrbot
 astrbot_version: '>=4.25.0'
